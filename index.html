@@ -242,6 +242,8 @@
   .modes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .mode{background:#ffffffb0;border-radius:99px;padding:10px 22px;font-weight:800;font-size:18px;min-height:44px;box-shadow:0 3px 0 #0001}
   .mode.on{background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-d)}
+  .soundtip{display:block;margin:12px auto 0;background:#fff6cf;color:#7a5200;border-radius:99px;padding:10px 20px;font-weight:800;font-size:16px;min-height:44px;box-shadow:0 3px 0 #ecd98f}
+  .soundtip[hidden]{display:none}
   .question.card{font-size:min(9vw,5.4vh);letter-spacing:0;line-height:1.2;margin:2px 0 12px}
   .wcard{display:inline-flex;flex-direction:column;align-items:center;min-width:4.8em;padding:.2em .7em .3em;border:4px solid #ffc4de;border-radius:.45em;
     background:linear-gradient(#fff,#fff3fa);box-shadow:0 .1em 0 #f3c4dc;animation:pop .3s}
@@ -324,7 +326,7 @@
     .tools{margin-top:20px;gap:16px}
     .tool{font-size:22px;padding:12px 26px}
     .hint{font-size:32px} .hint .grp{max-width:420px} .hint small{font-size:19px}
-    .mode{font-size:25px;padding:13px 34px}
+    .mode{font-size:25px;padding:13px 34px} .soundtip{font-size:22px;padding:12px 28px}
     .question.card{font-size:min(60px,5.4vh);margin:0 0 16px}
     .answers.words .ans{font-size:46px;padding:16px 0}
     #battle.cards .qcard{padding:30px 24px 16px} #battle.cards .log{margin:12px 0} #battle.cards .tools{margin-top:14px}
@@ -395,6 +397,7 @@
     </div>
     <div class="maptitle">🗺️ World Map</div>
     <div class="modes" id="modes" role="group" aria-label="Choose a game"><button class="mode" data-mode="math">➕ Math</button><button class="mode" data-mode="words">🔤 English</button><button class="mode" data-mode="chinese">🐼 中文</button></div>
+    <button class="soundtip" id="soundTip" hidden>🔕 Sound is off. Tap here to hear the words 🔔</button>
     <div id="worlds"></div>
   </section>
 
@@ -589,7 +592,24 @@ function makeCard(c,n){
 
 /* ---------- sound (all made with Web Audio, no files) ---------- */
 let actx=null, sfxOut=null, musOut=null, noiseBuf=null;
+/* iPad and iPhone: "silent mode" also mutes web pages, unless the page says it plays media.
+   Newer Safari has a setting for that; older Safari needs a silent clip that keeps playing. */
+let hum=null;
+function loudSpeaker(on){
+  try{
+    if(navigator.audioSession){ navigator.audioSession.type = on ? "playback" : "auto"; return; }
+    if(!/iPad|iPhone|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1)) return;
+    if(!hum){
+      const n=8000, b=new Uint8Array(44+n), v=new DataView(b.buffer), w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));   // one second of silence
+      w(0,"RIFF"); v.setUint32(4,36+n,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+      v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,"data"); v.setUint32(40,n,true); b.fill(128,44);
+      hum=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"}))); hum.loop=true; hum.disableRemotePlayback=true; hum.setAttribute("playsinline","");
+    }
+    if(on){ if(hum.paused){ const p=hum.play(); if(p) p.catch(()=>{}); } } else hum.pause();
+  }catch(e){}
+}
 function audio(){
+  loudSpeaker(true);
   if(!actx){
     const AC = window.AudioContext||window.webkitAudioContext; if(!AC) return null;
     actx = new AC();
@@ -598,7 +618,7 @@ function audio(){
     noiseBuf = actx.createBuffer(1, actx.sampleRate*0.4, actx.sampleRate);
     const d=noiseBuf.getChannelData(0); for(let k=0;k<d.length;k++) d[k]=Math.random()*2-1;
   }
-  if(actx.state==="suspended") actx.resume();
+  if(actx.state!=="running") actx.resume();          // also after a call or the lock screen
   return actx;
 }
 const hz = m => 440*Math.pow(2,(m-69)/12);
@@ -679,16 +699,19 @@ function music(kind){
   musicTick(); musTimer=setInterval(musicTick,100);
 }
 music.want=null;
-function setSoundIcons(){ const i = save.sound ? "🔔" : "🔕"; $("soundBtn").textContent=i; $("soundBtn2").textContent=i; }
+function setSoundIcons(){
+  const i = save.sound ? "🔔" : "🔕"; $("soundBtn").textContent=i; $("soundBtn2").textContent=i;
+  $("soundTip").hidden = save.sound || !inWords();              // the word games need sound, so say so when it is off
+}
 function toggleSound(){
   save.sound=!save.sound; persist(); setSoundIcons();
-  if(save.sound){ sfx.tap(); music(); } else { music(); hush(); }
+  if(save.sound){ sfx.tap(); music(); } else { music(); hush(); loudSpeaker(false); }
 }
 // pause sound when the tab or app goes to the background
 document.addEventListener("visibilitychange", ()=>{
   if(!actx) return;
-  if(document.hidden){ clearInterval(musTimer); musTimer=null; musKind=null; actx.suspend(); }
-  else { actx.resume(); music(); }
+  if(document.hidden){ loudSpeaker(false); clearInterval(musTimer); musTimer=null; musKind=null; actx.suspend(); }
+  else { if(save.sound) loudSpeaker(true); actx.resume(); music(); }
 });
 
 /* ---------- speech (the device's own English voice) ---------- */
@@ -736,6 +759,7 @@ const TOTAL_STAGES = DATA.worlds.reduce((n,w)=>n+w.stages.length,0);
 function stageNumber(wi,si){ let n=si+1; for(let i=0;i<wi;i++) n+=DATA.worlds[i].stages.length; return n; }
 function renderMap(){
   setBg({math:["#ffe3f1","#e6dcff"],words:["#dcf3ff","#eadfff"],chinese:["#fff1cf","#ffdcdc"]}[save.mode]); music("map");
+  setSoundIcons();
   document.querySelectorAll("#modes .mode").forEach(b=>{ const on=b.dataset.mode===save.mode; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
   let total=0; Object.values(stars()).forEach(v=>total+=v);
   $("starCount").textContent = total;
@@ -1135,7 +1159,7 @@ document.title = DATA.gameTitle;
 setSoundIcons();
 
 document.querySelectorAll("button[data-mode]").forEach(b=>b.onclick=()=>{ sfx.tap(); save.mode=b.dataset.mode; persist(); renderMap(); });
-$("soundBtn").onclick = toggleSound; $("soundBtn2").onclick = toggleSound;
+$("soundBtn").onclick = toggleSound; $("soundBtn2").onclick = toggleSound; $("soundTip").onclick = toggleSound;
 $("backBtn").onclick = ()=>{ sfx.tap(); hush(); B=null; renderMap(); };
 $("resetBtn").onclick = ()=>openModal(`
   <h2>Start over?</h2><p>This clears all stars and patches in ${GAMES[save.mode]}.</p>
@@ -1149,7 +1173,7 @@ $("hintBtn").onclick = ()=>{ if(!B||B.busy) return; sfx.pop();
   }else{ const h=$("hint"); h.innerHTML=hintHtml(B.q); h.classList.toggle("on"); }
   if(!B.hinted){ B.hinted=true; B.left+=HINT_EXTRA; B.total=Math.max(B.total,B.left); windup(false); drawClock(); }
 };
-$("readBtn").onclick = ()=>{ if(B) speak(B.q.say,true); };
+$("readBtn").onclick = ()=>{ if(!B) return; if(!save.sound) toggleSound(); speak(B.q.say,true); };   // asking to hear the word turns the sound on
 $("question").onclick = e=>{ if(B && !B.busy && e.target.closest(".hear")) speak(B.q.say,true); };
 $("modal").onclick = e=>{
   const b=e.target.closest("button[data-act]"); if(!b) return;
