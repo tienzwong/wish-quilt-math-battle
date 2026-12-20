@@ -42,6 +42,9 @@
     padding:14px 28px;border-radius:999px;box-shadow:0 5px 0 var(--pink-d);
   }
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pink-d)}
+  .btn.lav{background:#8e6be8;box-shadow:0 5px 0 #6b48c8} .btn.lav:active{box-shadow:0 2px 0 #6b48c8}
+  .btn.red{background:#e2574c;box-shadow:0 5px 0 #b23a31} .btn.red:active{box-shadow:0 2px 0 #b23a31}
+  .row2{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
   .btn.alt{background:#fff;color:var(--pink-d);box-shadow:0 5px 0 #f3c4dc}
 
   /* title */
@@ -235,6 +238,39 @@
   .hint .x{opacity:.25;text-decoration:line-through}
   .hint small{display:block;font-size:14px;opacity:.8}
 
+  /* word cards */
+  .modes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .mode{background:#ffffffb0;border-radius:99px;padding:10px 22px;font-weight:800;font-size:18px;min-height:44px;box-shadow:0 3px 0 #0001}
+  .mode.on{background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-d)}
+  .question.card{font-size:min(9vw,5.4vh);letter-spacing:0;line-height:1.2;margin:2px 0 12px}
+  .wcard{display:inline-flex;flex-direction:column;align-items:center;min-width:4.8em;padding:.2em .7em .3em;border:4px solid #ffc4de;border-radius:.45em;
+    background:linear-gradient(#fff,#fff3fa);box-shadow:0 .1em 0 #f3c4dc;animation:pop .3s}
+  .wcard .wp{font-size:1.9em;line-height:1.2} .wcard .ww{line-height:1.25}
+  .wcard .blank{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;border-bottom-width:.09em;line-height:1.1}
+  .wcard .wp .blank{min-width:1.2em;border:0;line-height:1.2}
+  .wcard.hear{cursor:pointer} .wcard.hear:active{transform:translateY(3px)}
+  .wcard.two{flex-direction:row;gap:.5em} .wcard.two .wp{font-size:1.6em} .wcard.two .blank{min-width:2.2em}
+  .wcard.line .ww{font-size:.82em}
+  .many{display:inline-grid;grid-template-columns:repeat(var(--c),1.15em);font-size:.5em;line-height:1.2} .many i{font-style:normal}
+  .place{position:relative;display:block;width:2.6em;height:1.75em;font-size:.86em} .place i{position:absolute;font-style:normal}
+  .place .who{font-size:.8em;line-height:1;width:1.2em;text-align:center;left:50%;margin-left:-.6em;bottom:0}
+  .place .thing{left:50%;bottom:0;width:1.1em;height:.74em;margin-left:-.55em;background:#d79a5b;border:.05em solid #a56a34;border-radius:.06em;box-shadow:inset 0 .16em 0 #e8b67c}
+  .place.table .thing{width:1.9em;height:1.02em;margin-left:-.95em;background:none;border:solid #a56a34;border-width:.17em .13em 0;border-radius:.1em .1em 0 0;box-shadow:none}
+  .place.box.at-on .who{bottom:.86em} .place.table.at-on .who{bottom:1.2em}
+  .place.box.at-in .who{bottom:.66em} .place.box.at-in .thing{box-shadow:inset 0 .1em 0 #7d4b20}
+  .place.at-by .who{margin-left:-1.5em} .place.box.at-by .thing{margin-left:.05em}
+  .place.table.at-by{width:3.4em} .place.table.at-by .who{margin-left:-2.05em} .place.table.at-by .thing{margin-left:-.35em}
+  .place.table.at-under .who{font-size:.74em}
+  .answers.words .ans{font-size:min(8vw,40px);padding:10px 0;white-space:nowrap;overflow:hidden}
+  .answers.pics .ans{background:#fff;border:4px solid var(--lav);color:var(--ink);padding:8px 0;line-height:1.2}
+  .answers.pics .ans.right{background:#d9fbe6;border-color:#4fd08a} .answers.pics .ans.wrong{background:#ffe1e1;border-color:#ff8f8f}
+  .ans.out{opacity:.25}
+  .log.tip{background:#fff6cf;color:#7a5200}
+  #battle.cards .log{margin:8px 0} #battle.cards .qcard{padding:18px 14px 12px} #battle.cards .tools{margin-top:10px}
+  .zh{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:1.15;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:600}
+  .zh small{font-size:.46em;line-height:1.25;font-weight:700;opacity:.8}
+  .ans .zh small{opacity:.95} .wcard.han .ww{display:flex;gap:.18em;align-items:flex-end;justify-content:center}
+
   /* result */
   .overlay{position:fixed;inset:0;background:#5b3a6b88;display:none;place-items:center;padding:16px;z-index:5}
   .overlay.on{display:grid}
@@ -247,6 +283,9 @@
   .bigquilt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px auto;max-width:300px}
   .bigquilt div{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:30px;border:3px solid var(--pink);background:#fff3fa}
   /* ---------- iPad / tablet ---------- */
+  @media (max-width:699px){ .answers.four.words{grid-template-columns:1fr 1fr} #battle.cards .arena{height:clamp(210px,31vh,430px);--spr:clamp(66px,19vw,104px)} }
+  /* portrait tablet: a slightly lower arena leaves room for the card */
+  @media (min-width:700px) and (orientation:portrait){ #battle.cards .arena{height:clamp(270px,32vh,520px);--spr:min(180px,14.6vh)} #battle.cards{margin-bottom:-22px} }
   @media (min-width:700px){
     #app{max-width:940px;padding-left:28px;padding-right:28px}
     .chip{font-size:22px;padding:10px 20px}
@@ -285,6 +324,11 @@
     .tools{margin-top:20px;gap:16px}
     .tool{font-size:22px;padding:12px 26px}
     .hint{font-size:32px} .hint .grp{max-width:420px} .hint small{font-size:19px}
+    .mode{font-size:25px;padding:13px 34px}
+    .question.card{font-size:min(60px,5.4vh);margin:0 0 16px}
+    .answers.words .ans{font-size:46px;padding:16px 0}
+    #battle.cards .qcard{padding:30px 24px 16px} #battle.cards .log{margin:12px 0} #battle.cards .tools{margin-top:14px}
+    .answers.pics .ans{font-size:62px;padding:10px 0}
     .modal{max-width:580px;padding:34px 30px;border-radius:36px}
     .modal h2{font-size:40px} .modal p{font-size:24px}
     .modal .stars{font-size:64px} .modal .starline{font-size:26px}
@@ -303,6 +347,10 @@
     .field{padding-bottom:12%}
     .plate{padding:8px 14px 7px} .plate .name{font-size:19px} .hpn{font-size:15.5px} .vs{width:42px;height:42px;font-size:22px} .hud{gap:8px;padding:10px 10px 0}
     .question{font-size:min(84px,11vh)}
+    .question.card{font-size:min(70px,8.4vh)}
+    .answers.words .ans{font-size:min(44px,6vh);padding:min(16px,1.8vh) 0}
+    .answers.four.words{grid-template-columns:1fr 1fr;gap:12px 16px}
+    #battle.cards .log{margin-bottom:0}
     .ans{font-size:min(52px,7.5vh);padding:min(24px,3vh) 0}
     #title{padding-top:3vh}
     .bigemoji{font-size:min(230px,29vh)}
@@ -331,8 +379,8 @@
     <div class="bigemoji" id="tHero"></div>
     <h1 id="tTitle"></h1>
     <div class="bubble" id="tIntro"></div>
-    <button class="btn" id="playBtn">Play ▶</button>
-    <p style="margin-top:18px;font-size:14px;opacity:.75">Adding and taking away · Grade 1</p>
+    <div class="row2"><button class="btn" data-mode="math">➕ Math</button><button class="btn lav" data-mode="words">🔤 English</button><button class="btn red" data-mode="chinese">🐼 中文</button></div>
+    <p style="margin-top:18px;font-size:14px;opacity:.75">Numbers, English words and Chinese words · Grade 1</p>
     <button class="textbtn" id="creditsBtn">🎨 Credits</button>
   </section>
 
@@ -346,6 +394,7 @@
       </div>
     </div>
     <div class="maptitle">🗺️ World Map</div>
+    <div class="modes" id="modes" role="group" aria-label="Choose a game"><button class="mode" data-mode="math">➕ Math</button><button class="mode" data-mode="words">🔤 English</button><button class="mode" data-mode="chinese">🐼 中文</button></div>
     <div id="worlds"></div>
   </section>
 
@@ -402,16 +451,141 @@ const rand = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = arr => arr[rand(0,arr.length-1)];
 
 /* ---------- save ---------- */
-let save = {stars:{}, sound:true, ended:false};
+let save = {stars:{}, words:{}, chinese:{}, mode:"math", sound:true, ended:false};
 try{ const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if(s && s.stars) save = Object.assign(save,s); }catch(e){}
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
 const key = (w,s) => w+"-"+s;
-const cleared = (w,s) => (save.stars[key(w,s)]||0) > 0;
+const GAMES = {math:"Math",words:"English",chinese:"Chinese"};
+if(!GAMES[save.mode]) save.mode="math";
+const inWords = () => save.mode!=="math";                      // a word card game, English or Chinese
+const stars = () => save[save.mode==="math"?"stars":save.mode];   // the stars of the game being played
+const cleared = (w,s) => (stars()[key(w,s)]||0) > 0;
+// same stage and monster in every game; only the questions (and a few lines of talk) change
+function stageOf(wi,si){
+  const st=DATA.worlds[wi].stages[si]; if(!inWords()) return st;
+  const t=TALK[key(wi,si)]||[], cards=LANG[save.mode].stages[stageNumber(wi,si)-1].split(", ").map(c=>c.split(" "));
+  return {...st, cards, choices:st.boss?4:3, monster:{...st.monster, taunt:t[0]||st.monster.taunt, defeat:t[1]||st.monster.defeat}};
+}
 function unlocked(w,s){
   if(w===0 && s===0) return true;
   return s>0 ? cleared(w,s-1) : cleared(w-1, DATA.worlds[w-1].stages.length-1);
 }
 const worldDone = w => cleared(w, DATA.worlds[w].stages.length-1);
+
+/* ---------- word cards: English and Chinese ----------
+   The same 20 stages and monsters as the math game, but the questions are word cards.
+   Wrong choices always come from the same list as the right one, so only one answer fits. */
+const en = s => s.trim().split(/\s+/).map(x=>x.split(":")).map(([w,p])=>({w,p}));            // "cat:🐱"
+const zh = s => s.trim().split(/\s+/).map(x=>x.split(":")).map(([w,py,p])=>({w,py,p}));      // "猫:māo:🐱"
+const pairs = l => { const r=[]; for(let i=0;i<l.length;i+=2){ const a=l[i], b=l[i+1]; r.push({...a,o:b},{...b,o:a}); } return r; };
+const places = (words,who) => who.flatMap(x=>[["in","box"],["on","box"],["by","box"],["on","table"],["under","table"],["by","table"]].map(([at,thing])=>({...words[at],at,thing,who:x})));
+const EN_AT = {in:{w:"in"},on:{w:"on"},under:{w:"under"},by:{w:"next to"}};
+const ZH_AT = {in:{w:"里面",py:"lǐmiàn"},on:{w:"上面",py:"shàngmiàn"},under:{w:"下面",py:"xiàmiàn"},by:{w:"旁边",py:"pángbiān"}};
+const LANG = {
+words:{ code:"en-US", sets:{
+  animals: en("cat:🐱 dog:🐶 pig:🐷 cow:🐮 hen:🐔 fox:🦊 bear:🐻 lion:🦁 monkey:🐵 rabbit:🐰"),
+  colors:  en("red:🔴 blue:🔵 green:🟢 yellow:🟡 orange:🟠 purple:🟣 brown:🟤 black:⚫ white:⚪"),
+  nature:  en("sun:☀️ moon:🌙 star:⭐ tree:🌳 flower:🌸 leaf:🍁 rain:🌧️ snow:❄️ fire:🔥 rainbow:🌈"),
+  pond:    en("fish:🐟 duck:🦆 frog:🐸 turtle:🐢 crab:🦀 whale:🐳 snail:🐌 octopus:🐙 penguin:🐧"),
+  body:    en("eye:👁️ ear:👂 nose:👃 mouth:👄 hand:✋ foot:🦶 tooth:🦷 arm:💪"),
+  go:      en("car:🚗 bus:🚌 bike:🚲 boat:⛵ train:🚂 plane:✈️ truck:🚚 rocket:🚀"),
+  food:    en("apple:🍎 banana:🍌 egg:🥚 milk:🥛 bread:🍞 rice:🍚 cake:🍰 cookie:🍪 grapes:🍇 corn:🌽 pizza:🍕 carrot:🥕"),
+  clothes: en("hat:🎩 shirt:👕 pants:👖 dress:👗 shoe:👟 socks:🧦 coat:🧥 bag:🎒 ring:💍 crown:👑 bow:🎀"),
+  numbers: en("one:1 two:2 three:3 four:4 five:5 six:6 seven:7 eight:8 nine:9 ten:10"),
+  actions: en("run:🏃‍♀️ swim:🏊‍♀️ sleep:😴 read:📖 sing:🎤 dance:💃 cook:🍳 paint:🎨 ride:🚴‍♀️ climb:🧗‍♀️"),
+  first:   en("cat:🐱 dog:🐶 pig:🐷 hen:🐔 fox:🦊 sun:☀️ bus:🚌 hat:🎩 bed:🛏️ pen:🖊️ box:📦 bag:🎒 map:🗺️ van:🚐 key:🔑 moon:🌙 duck:🦆 lion:🦁 ring:💍 tent:⛺ fish:🐟 milk:🥛 web:🕸️ nut:🥜"),
+  vowel:   en("cat:🐱 hat:🎩 bag:🎒 map:🗺️ van:🚐 hen:🐔 bed:🛏️ pen:🖊️ web:🕸️ leg:🦵 pig:🐷 fish:🐟 ring:💍 milk:🥛 fox:🦊 dog:🐶 box:📦 frog:🐸 sun:☀️ bus:🚌 cup:☕ nut:🥜 duck:🦆 drum:🥁"),
+  last:    en("cat:🐱 dog:🐶 pig:🐷 hen:🐔 fox:🦊 sun:☀️ bus:🚌 hat:🎩 bed:🛏️ pen:🖊️ box:📦 bag:🎒 map:🗺️ van:🚐 cup:☕ web:🕸️ nut:🥜 leg:🦵 drum:🥁 crab:🦀 moon:🌙"),
+  opposites: pairs(en("big:🐘 small:🐭 hot:🔥 cold:❄️ happy:😀 sad:😢 up:⬆️ down:⬇️ day:☀️ night:🌙 fast:🐇 slow:🐢 yes:✅ no:❌ old:👵 young:👶 left:⬅️ right:➡️")),
+  places:  places(EN_AT, en("cat:🐱 dog:🐶 frog:🐸 bear:🧸 ball:⚽")) },
+  stages:["see animals","see colors","find nature","see animals, find colors, see nature",
+          "find pond","see body","hear go","hear pond, find body, see go",
+          "see food, find food","first first","vowel vowel","first first, vowel vowel, hear food",
+          "see clothes, find clothes","see numbers, find numbers","opposite opposites","hear clothes, see numbers, opposite opposites",
+          "last last","place places","action actions","last last, vowel vowel, place places, action actions"] },
+chinese:{ code:"zh-CN", sets:{
+  animals: zh("猫:māo:🐱 狗:gǒu:🐶 猪:zhū:🐷 牛:niú:🐮 鸡:jī:🐔 狐狸:húli:🦊 熊:xióng:🐻 狮子:shīzi:🦁 猴子:hóuzi:🐵 兔子:tùzi:🐰"),
+  colors:  zh("红色:hóngsè:🔴 蓝色:lánsè:🔵 绿色:lǜsè:🟢 黄色:huángsè:🟡 橙色:chéngsè:🟠 紫色:zǐsè:🟣 棕色:zōngsè:🟤 黑色:hēisè:⚫ 白色:báisè:⚪"),
+  nature:  zh("太阳:tàiyáng:☀️ 月亮:yuèliang:🌙 星星:xīngxing:⭐ 树:shù:🌳 花:huā:🌸 叶子:yèzi:🍁 雨:yǔ:🌧️ 雪:xuě:❄️ 火:huǒ:🔥 彩虹:cǎihóng:🌈"),
+  pond:    zh("鱼:yú:🐟 鸭子:yāzi:🦆 青蛙:qīngwā:🐸 乌龟:wūguī:🐢 螃蟹:pángxiè:🦀 鲸鱼:jīngyú:🐳 蜗牛:wōniú:🐌 章鱼:zhāngyú:🐙 企鹅:qǐ'é:🐧"),
+  body:    zh("眼睛:yǎnjing:👁️ 耳朵:ěrduo:👂 鼻子:bízi:👃 嘴巴:zuǐba:👄 手:shǒu:✋ 脚:jiǎo:🦶 牙齿:yáchǐ:🦷 胳膊:gēbo:💪"),
+  go:      zh("小汽车:xiǎoqìchē:🚗 公交车:gōngjiāochē:🚌 自行车:zìxíngchē:🚲 船:chuán:⛵ 火车:huǒchē:🚂 飞机:fēijī:✈️ 卡车:kǎchē:🚚 火箭:huǒjiàn:🚀"),
+  food:    zh("苹果:píngguǒ:🍎 香蕉:xiāngjiāo:🍌 鸡蛋:jīdàn:🥚 牛奶:niúnǎi:🥛 面包:miànbāo:🍞 米饭:mǐfàn:🍚 蛋糕:dàngāo:🍰 饼干:bǐnggān:🍪 葡萄:pútao:🍇 玉米:yùmǐ:🌽 披萨:pīsà:🍕 胡萝卜:húluóbo:🥕"),
+  clothes: zh("帽子:màozi:🎩 上衣:shàngyī:👕 裤子:kùzi:👖 裙子:qúnzi:👗 鞋子:xiézi:👟 袜子:wàzi:🧦 外套:wàitào:🧥 书包:shūbāo:🎒 戒指:jièzhi:💍 皇冠:huángguān:👑 蝴蝶结:húdiéjié:🎀"),
+  numbers: zh("一:yī:1 二:èr:2 三:sān:3 四:sì:4 五:wǔ:5 六:liù:6 七:qī:7 八:bā:8 九:jiǔ:9 十:shí:10"),
+  actions: zh("跑步:pǎobù:🏃‍♀️ 游泳:yóuyǒng:🏊‍♀️ 睡觉:shuìjiào:😴 看书:kànshū:📖 唱歌:chànggē:🎤 跳舞:tiàowǔ:💃 做饭:zuòfàn:🍳 画画:huàhuà:🎨 骑车:qíchē:🚴‍♀️ 爬山:páshān:🧗‍♀️"),
+  opposites: pairs(zh("大:dà:🐘 小:xiǎo:🐭 热:rè:🔥 冷:lěng:❄️ 笑:xiào:😄 哭:kū:😢 上:shàng:⬆️ 下:xià:⬇️ 白天:báitiān:☀️ 晚上:wǎnshang:🌙 快:kuài:🐇 慢:màn:🐢 对:duì:✅ 错:cuò:❌ 左:zuǒ:⬅️ 右:yòu:➡️")),
+  places:  places(ZH_AT, zh("小猫:xiǎomāo:🐱 小狗:xiǎogǒu:🐶 青蛙:qīngwā:🐸 小熊:xiǎoxióng:🧸 球:qiú:⚽")) },
+  stages:["see animals","see colors","find nature","see animals, find colors, see nature",
+          "find pond","see body","hear go","hear pond, find body, see go",
+          "see food, find food","read animals, read pond","listen food","read nature, listen food, hear animals",
+          "see clothes, find clothes","see numbers, find numbers","opposite opposites","hear clothes, see numbers, opposite opposites",
+          "pinyin animals, pinyin food","place places","action actions","pinyin nature, read clothes, place places, action actions"] }
+};
+const SET_LABEL = {animals:"Animals",colors:"Colors",nature:"Nature",pond:"Pond and sea",body:"My body",go:"Things that go",food:"Food",clothes:"Things to wear",
+  numbers:"Numbers",actions:"Action words",first:"First letter",vowel:"Middle letter",last:"Last letter",opposites:"Opposites",places:"Where is it?"};
+const KIND_LABEL = {hear:"👂 Listening",listen:"👂 Listening",read:"No pinyin",pinyin:"Pinyin"};
+// a few lines that talked about counting
+const TALK = {"0-1":["Can you name all my colors?","You know them all! Hop on!"], "2-0":["I love all this yummy food!","Yum! You win a cookie!"], "3-2":["Up and down! Fast and slow!","You did it! Let's do a flip!"]};
+const WORD_STORY = {2:"A pink heart patch is in the cake box! Help the bakers read their cards.", 4:"One last hole! Find the missing words and win the star patch to make a wish!"};
+// a picture of one could be named with the other, so one is never a wrong choice for the other
+const MIX_UP = [["💪","✋"],["🌧️","🌈"],["🧥","👕"]];
+// letters that sound or look close, never offered together
+const CLOSE = ["ckqg","szxc","jgy","fvw","bpd","dt","mn","lr"];
+const ZH_THING = {box:{w:"箱子",py:"xiāngzi"},table:{w:"桌子",py:"zhuōzi"}};
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=rand(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+// a word as it is shown: Chinese gets its pinyin underneath
+const zhText = (w,py) => `<span class="zh" lang="zh-Hans">${w}${py?`<small>${py}</small>`:""}</span>`;
+const word = x => x.py ? zhText(x.w,x.py) : x.w;
+const plain = x => x.py ? `${x.w} (${x.py})` : `“${x.w}”`;
+// every card comes once before any comes back; a missed card comes back soon
+function nextCard(){
+  if(!B.deck || !B.deck.length) B.deck=shuffle(B.st.cards.flatMap(([kind,set])=>shuffle([...LANG[B.mode].sets[set]]).slice(0,12).map(it=>({kind,set,it}))));
+  const d=B.deck, i=d.findIndex(c=>c.it.w!==B.lastWord), c=d.splice(Math.max(0,i),1)[0];
+  B.lastWord=c.it.w; return c;
+}
+const face = (top,bottom,cls="") => `<div class="wcard ${cls}"><div class="wp">${top}</div><div class="ww">${bottom}</div></div>`;
+// in a choice, v is what is checked and html is what is shown
+function makeCard(c,n){
+  const it=c.it, isZh=B.mode==="chinese", B1='<span class="blank">?</span>';
+  let kind=c.kind; if(!canHear()) kind={hear:"find",listen:"see"}[kind]||kind;
+  const others = shuffle(LANG[B.mode].sets[c.set].filter(x=>x.w!==it.w && !MIX_UP.some(m=>m.includes(it.p)&&m.includes(x.p))));
+  const choose = show => [it,...others.slice(0,n-1)].map(x=>({v:x.w,html:show(x)}));
+  const starts = x => isZh ? "Tap 🔊 Read to hear the word." : `It starts with ${x.w[0]}.`;
+  const q = {kind,ans:it.w,fill:word(it),look:"words",say:it.w,full:it.w,tell:`The word is ${plain(it)}.`,id:kind+":"+it.w+(it.who?it.who.w+it.thing:"")};
+  if(kind==="see"){
+    const k=+it.p, pic=k ? `<span class="many" style="--c:${Math.min(5,k)}">${`<i>${pick(["🌸","⭐","🍪","🐟"])}</i>`.repeat(k)}</span>` : it.p;
+    q.html=face(pic,B1); q.choices=choose(word); q.hint=k?"Count them!":starts(it);
+  }else if(kind==="find" || kind==="read"){                        // read = Chinese without the pinyin
+    q.html=face(B1, kind==="read"?zhText(it.w):word(it)); q.choices=choose(x=>x.p); q.fill=it.p; q.look="pics";
+    q.hint= kind==="read" ? `You say it ${it.py}.` : "Tap 🔊 Read to hear the word.";
+  }else if(kind==="hear"){                                         // voice to picture
+    q.html=face("🔊",B1,"hear"); q.choices=choose(x=>x.p); q.look="pics"; q.hint=`The word is ${plain(it)}.`;
+  }else if(kind==="listen"){                                       // voice to written word
+    q.html=face("🔊",B1,"hear"); q.choices=choose(word); q.hint=`It means ${it.p}`;
+  }else if(kind==="pinyin"){
+    q.html=face(it.p,zhText(it.w)+" "+B1); q.choices=choose(x=>x.py); q.fill=it.py; q.hint="Tap 🔊 Read to hear the word.";
+  }else if(kind==="action"){
+    q.html=face(it.p, isZh ? zhText("我","wǒ")+zhText("在","zài")+B1 : `I can ${B1}.`,isZh?"line han":"line"); q.choices=choose(word); q.full=isZh?`我在${it.w}。`:`I can ${it.w}.`; q.hint=starts(it);
+  }else if(kind==="opposite"){
+    const o=it.o;                                                  // it is shown, o is the answer
+    q.html=`<div class="wcard two"><div><div class="wp">${it.p}</div><div class="ww">${word(it)}</div></div><b>↔</b><div><div class="wp">${o.p}</div><div class="ww">${B1}</div></div></div>`;
+    q.ans=o.w; q.fill=word(o); q.choices=[o,...others.filter(x=>x.w!==o.w).slice(0,n-1)].map(x=>({v:x.w,html:word(x)}));
+    q.say=isZh?`${it.w}的反义词是什么？`:`What is the opposite of ${it.w}?`; q.full=isZh?`${it.w}，${o.w}`:`${it.w}, ${o.w}`; q.tell=`The word is ${plain(o)}.`; q.hint=isZh?"Look at the picture.":starts(o);
+  }else if(kind==="place"){
+    const {who,thing,at}=it, t=ZH_THING[thing], all=isZh?ZH_AT:EN_AT;
+    q.html=face(`<span class="place ${thing} at-${at}"><i class="who">${who.p}</i><i class="thing"></i></span>`,
+      isZh ? word(who)+zhText("在","zài")+word(t)+B1 : `The ${who.w} is ${B1} the ${thing}.`,isZh?"line han":"line");
+    q.choices=[at,...shuffle(Object.keys(all).filter(k=>k!==at)).slice(0,n-1)].map(k=>({v:all[k].w,html:word(all[k])}));
+    q.say=isZh?`${who.w}在哪里？`:`Where is the ${who.w}?`; q.full=isZh?`${who.w}在${t.w}${it.w}。`:`The ${who.w} is ${it.w} the ${thing}.`; q.hint="Look at the picture.";
+  }else{                                                           // first, vowel, last: one letter is missing
+    const w=it.w, i = kind==="first" ? 0 : kind==="last" ? w.length-1 : w.search(/[aeiou]/), a=w[i];
+    const wrong = shuffle([...(kind==="vowel"?"aeiou":"bcdfghjklmnprstvwz")].filter(x=>x!==a && (kind==="vowel" || !CLOSE.some(g=>g.includes(a)&&g.includes(x)))));
+    q.ans=q.fill=a; q.look="letters"; q.html=face(it.p,w.slice(0,i)+B1+w.slice(i+1));
+    q.choices=[a,...wrong.slice(0,n-1)].map(v=>({v,html:v})); q.hint="Tap 🔊 Read to hear the word.";
+  }
+  shuffle(q.choices); return q;
+}
 
 /* ---------- sound (all made with Web Audio, no files) ---------- */
 let actx=null, sfxOut=null, musOut=null, noiseBuf=null;
@@ -508,7 +682,7 @@ music.want=null;
 function setSoundIcons(){ const i = save.sound ? "🔔" : "🔕"; $("soundBtn").textContent=i; $("soundBtn2").textContent=i; }
 function toggleSound(){
   save.sound=!save.sound; persist(); setSoundIcons();
-  if(save.sound){ sfx.tap(); music(); } else { music(); if(window.speechSynthesis) speechSynthesis.cancel(); }
+  if(save.sound){ sfx.tap(); music(); } else { music(); hush(); }
 }
 // pause sound when the tab or app goes to the background
 document.addEventListener("visibilitychange", ()=>{
@@ -516,6 +690,28 @@ document.addEventListener("visibilitychange", ()=>{
   if(document.hidden){ clearInterval(musTimer); musTimer=null; musKind=null; actx.suspend(); }
   else { actx.resume(); music(); }
 });
+
+/* ---------- speech (the device's own English voice) ---------- */
+const synth = window.speechSynthesis;
+const voices = () => synth ? synth.getVoices() : [];
+const speakIn = () => save.mode==="chinese" ? "zh-CN" : "en-US";
+function voice(){                                // Chinese must be Mandarin: never a Hong Kong voice
+  const zh=save.mode==="chinese", v=voices().filter(x=>zh ? /^(zh|cmn)/i.test(x.lang)&&!/HK|MO|yue/i.test(x.lang) : /^en/i.test(x.lang)), home=zh?/CN|Hans/i:/US/i;
+  return v.find(x=>home.test(x.lang)&&x.localService) || v.find(x=>home.test(x.lang)) || v[0];
+}
+const hasVoice = () => !!synth && (!voices().length || !!voice());
+const canHear = () => save.sound && hasVoice();
+let talk=null;
+function speak(text, wait){                      // wait: the clock stands still while the voice is talking
+  if(!hasVoice()) return;
+  if(synth.speaking || synth.pending) synth.cancel();
+  const u=new SpeechSynthesisUtterance(text), me=B, v=voice(); u.lang=v?v.lang:speakIn(); u.rate=0.8; if(v) u.voice=v;
+  const done=()=>{ if(talk!==u) return; talk=null; if(me) me.talking=false; if(musOut) musOut.gain.value=0.5; };
+  talk=u; if(me) me.talking=!!wait; if(musOut) musOut.gain.value=0.12;
+  u.onend=u.onerror=done; setTimeout(done,6000);
+  synth.speak(u);
+}
+function hush(){ if(synth) synth.cancel(); }
 
 /* ---------- screens ---------- */
 function show(id){
@@ -539,8 +735,9 @@ const TYPE_LABEL = {add:"Adding", sub:"Taking away", doubles:"Doubles", make10:"
 const TOTAL_STAGES = DATA.worlds.reduce((n,w)=>n+w.stages.length,0);
 function stageNumber(wi,si){ let n=si+1; for(let i=0;i<wi;i++) n+=DATA.worlds[i].stages.length; return n; }
 function renderMap(){
-  setBg(["#ffe3f1","#e6dcff"]); music("map");
-  let total=0; Object.values(save.stars).forEach(v=>total+=v);
+  setBg({math:["#ffe3f1","#e6dcff"],words:["#dcf3ff","#eadfff"],chinese:["#fff1cf","#ffdcdc"]}[save.mode]); music("map");
+  document.querySelectorAll("#modes .mode").forEach(b=>{ const on=b.dataset.mode===save.mode; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  let total=0; Object.values(stars()).forEach(v=>total+=v);
   $("starCount").textContent = total;
   $("starMax").textContent = TOTAL_STAGES*3;
   $("quilt").innerHTML = PATCHES.map((p,i)=>`<div class="patch ${worldDone(i)?"got":""}">${p}</div>`).join("");
@@ -549,17 +746,17 @@ function renderMap(){
   $("worlds").innerHTML = DATA.worlds.map((w,wi)=>{
     const open = unlocked(wi,0);
     const stages = w.stages.map((st,si)=>{
-      const un = unlocked(wi,si), stars = save.stars[key(wi,si)]||0, num = stageNumber(wi,si);
+      const un = unlocked(wi,si), got = stars()[key(wi,si)]||0, num = stageNumber(wi,si);
       let cls = "stage"+(st.boss?" boss":"");
-      if(un && !stars && !nextMarked){ cls+=" next"; nextMarked=true; }
-      return `<div class="step ${side[si%4]}"><button class="${cls}" ${un?"":"disabled"} data-w="${wi}" data-s="${si}" aria-label="Stage ${num}, ${st.name}, ${un? stars+" of 3 stars":"locked"}">
+      if(un && !got && !nextMarked){ cls+=" next"; nextMarked=true; }
+      return `<div class="step ${side[si%4]}"><button class="${cls}" ${un?"":"disabled"} data-w="${wi}" data-s="${si}" aria-label="Stage ${num}, ${st.name}, ${un? got+" of 3 stars":"locked"}">
         <div class="m"><span class="num">${num}</span>${un?pic(st.monster.emoji):`<span class="lock">🔒</span>`}</div>
         <div class="n">${st.boss?"👑 ":""}${st.name}</div>
-        <div class="s">${starsHtml(stars)}</div>
+        <div class="s">${starsHtml(got)}</div>
       </button></div>`;
     }).join("");
     return `<div class="world ${open?"":"locked"}" style="background:linear-gradient(160deg,${w.bg[0]},${w.bg[1]})">
-      <h2>${w.emoji} ${w.name} ${worldDone(wi)?PATCHES[wi]:""}</h2><p>${w.story}</p>
+      <h2>${w.emoji} ${w.name} ${worldDone(wi)?PATCHES[wi]:""}</h2><p>${inWords()&&WORD_STORY[wi]||w.story}</p>
       <div class="path">${stages}</div></div>`;
   }).join("");
   show("map");
@@ -567,16 +764,17 @@ function renderMap(){
   if(nx && stageNumber(+nx.dataset.w,+nx.dataset.s)>1) nx.scrollIntoView({block:"center"});
 }
 function stageInfo(wi,si){
-  const st=DATA.worlds[wi].stages[si], w=DATA.worlds[wi], stars=save.stars[key(wi,si)]||0;
+  const st=stageOf(wi,si), w=DATA.worlds[wi], got=stars()[key(wi,si)]||0;
+  const tags=inWords() ? [...new Set(st.cards.flatMap(c=>[SET_LABEL[c[1]],KIND_LABEL[c[0]]]).filter(Boolean))] : [...st.questionTypes.map(t=>TYPE_LABEL[t]||t),"up to "+st.max];
   openModal(`
     <div class="sub">${w.emoji} ${w.name} · Stage ${stageNumber(wi,si)} of ${TOTAL_STAGES}</div>
     <div class="big">${pic(st.monster.emoji)}</div>
     <h2>${st.boss?"👑 ":""}${st.name}</h2>
-    <div class="stars">${starsHtml(stars)}</div>
-    <div class="starline">${stars} / 3 stars</div>
+    <div class="stars">${starsHtml(got)}</div>
+    <div class="starline">${got} / 3 stars</div>
     <p style="margin:0 0 6px">Meet <b>${st.monster.name}</b>!</p>
-    <div style="margin-bottom:14px">${st.questionTypes.map(t=>`<span class="tag">${TYPE_LABEL[t]||t}</span>`).join("")}<span class="tag">up to ${st.max}</span></div>
-    <div class="row"><button class="btn" data-act="play" data-w="${wi}" data-s="${si}">${stars?"Play again":"Play"} ▶</button><button class="btn alt" data-act="close">Close</button></div>`);
+    <div style="margin-bottom:14px">${tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    <div class="row"><button class="btn" data-act="play" data-w="${wi}" data-s="${si}">${got?"Play again":"Play"} ▶</button><button class="btn alt" data-act="close">Close</button></div>`);
 }
 
 /* ---------- questions ---------- */
@@ -673,14 +871,14 @@ function drawScene(wi){
     <div class="hill"></div><div class="ground"></div>`+s.deco.map((d,i)=>`<span class="deco" style="left:${spots[i][0]}%;bottom:${spots[i][1]}%">${d}</span>`).join("");
 }
 function startBattle(wi,si){
-  const w=DATA.worlds[wi], st=w.stages[si], max=st.monster.hp*HP_PER_ANSWER;
-  B = {wi,si,st,hp:max,maxHp:max,heroHp:HERO_HP,combo:0,lost:0,busy:false,q:null,lastId:"",ready:1.2};
+  const w=DATA.worlds[wi], st=stageOf(wi,si), max=st.monster.hp*HP_PER_ANSWER;
+  B = {wi,si,st,mode:save.mode,hp:max,maxHp:max,heroHp:HERO_HP,combo:0,lost:0,busy:false,q:null,lastId:"",ready:1.2};
   setBg(w.bg); music(st.boss?"boss":"battle"); sfx.start();
   document.querySelectorAll("#arena .fx,#arena .flash").forEach(e=>e.remove());
   drawScene(wi);
   $("stageName").textContent = w.emoji+" "+st.name;
   $("heroName").textContent = DATA.heroine.name;
-  $("heroLv").textContent = "Lv."+(1+Object.values(save.stars).filter(v=>v>0).length);
+  $("heroLv").textContent = "Lv."+(1+Object.values(stars()).filter(v=>v>0).length);
   $("monName").textContent = st.monster.name;
   $("monLv").textContent = st.boss ? "BOSS" : "Lv."+stageNumber(wi,si);
   $("monster").classList.toggle("boss",st.boss); $("monPlate").classList.toggle("boss",st.boss);
@@ -734,19 +932,40 @@ function fit(el,min){
   el.style.fontSize=""; let s=parseFloat(getComputedStyle(el).fontSize);
   while(el.scrollWidth>el.clientWidth && s>min){ s-=1; el.style.fontSize=s+"px"; }
 }
-function fitAll(){ if(B){ fit($("question"),26); fit($("heroName"),10); fit($("monName"),10); } }
+// word buttons all get the size that fits the longest word
+function fitAnswers(){
+  const all=[...document.querySelectorAll("#answers.words .ans")]; if(!all.length) return;
+  all.forEach(b=>b.style.fontSize=""); let z=parseFloat(getComputedStyle(all[0]).fontSize);
+  while(z>16 && all.some(b=>b.firstElementChild.offsetWidth>b.clientWidth-14)){ z-=1; all.forEach(b=>b.style.fontSize=z+"px"); }
+}
+// a word card shrinks until the whole fight fits on the screen; it is measured with the answer in it, so it does not jump later
+function fitCard(){
+  fitAnswers();
+  const Q=$("question"), b=Q.querySelector(".blank"); b.style.minHeight=""; b.innerHTML=B.q.fill; Q.style.fontSize="";
+  let z=parseFloat(getComputedStyle(Q).fontSize);
+  while(z>24 && (Q.scrollWidth>Q.clientWidth || $("app").offsetHeight>innerHeight+1)){ z-=1; Q.style.fontSize=z+"px"; }
+  b.style.minHeight=b.offsetHeight+"px"; if(!B.busy) b.textContent="?";
+}
+function fitAll(){ if(B){ B.q.choices ? fitCard() : fit($("question"),26); fit($("heroName"),10); fit($("monName"),10); } }
 window.addEventListener("resize",fitAll);
 function setLog(t,cls){ const l=$("log"); l.textContent=t; l.className="log"+(cls?" "+cls:""); }
 function nextQuestion(){
   let q, tries=0;
-  do{ q = makeQuestion(pick(B.st.questionTypes), B.st.max); }while(q.id===B.lastId && tries++<10);
+  if(B.st.cards){ B.card=nextCard(); q=makeCard(B.card,B.st.choices); }
+  else do{ q = makeQuestion(pick(B.st.questionTypes), B.st.max); }while(q.id===B.lastId && tries++<10);
   B.q=q; B.lastId=q.id; B.busy=false; B.hinted=false; B.talking=false;
   startClock(); $("answers").classList.remove("wait");
-  $("question").innerHTML = q.html; fit($("question"),26);
+  $("question").className="question"+(q.choices?" card":"");
+  $("question").innerHTML = q.html; if(!q.choices) fit($("question"),26);
   $("hint").classList.remove("on"); $("hint").innerHTML="";
-  const ch = makeChoices(q.ans, B.st.choices);
+  const ch = q.choices || makeChoices(q.ans, B.st.choices).map(v=>({v,html:v}));
+  $("answers").className = "answers"+(q.look?" "+q.look:"")+(ch.length===4?" four":"");
+  $("battle").classList.toggle("cards",!!q.choices);
   $("answers").style.setProperty("--n", ch.length);
-  $("answers").innerHTML = ch.map(v=>`<button class="ans" data-v="${v}">${v}</button>`).join("");
+  $("answers").innerHTML = ch.map(c=>`<button class="ans" data-v="${c.v}"><span>${c.html}</span></button>`).join("");
+  if(q.choices) fitCard();
+  $("readBtn").style.display = hasVoice() ? "" : "none";
+  if(q.kind==="hear"||q.kind==="listen") speak(q.say,true);
 }
 function anim(el, cls, ms=520){
   const p=POSE_OF[cls]||(cls.startsWith("a-")?"attack":""); if(p) pose(el.id,p);
@@ -834,9 +1053,11 @@ function monsterAttack(wait,text){
 function answer(btn){
   if(!B || B.busy) return;
   B.busy=true; windup(false);
-  const v = Number(btn.dataset.v), q=B.q, m=B.st.monster, right = v===q.ans;
-  document.querySelectorAll(".ans").forEach(b=>{ b.disabled=true; if(Number(b.dataset.v)===q.ans) b.classList.add("right"); });
-  $("question").querySelector(".blank").textContent = q.ans;
+  const q=B.q, m=B.st.monster, isAns = b => b.dataset.v===String(q.ans), right = isAns(btn), tell = q.tell||`The answer is ${q.ans}.`;
+  document.querySelectorAll(".ans").forEach(b=>{ b.disabled=true; if(isAns(b)) b.classList.add("right"); });
+  $("question").querySelector(".blank").innerHTML = q.fill||q.ans;
+  if(q.full && save.sound) speak(q.full);                         // hear the word after every card
+  if(B.card && !right) B.deck.splice(Math.min(2,B.deck.length),0,B.card);
   const sp = pick(DATA.spells), to=spot("monster");
   if(right){
     B.combo++;
@@ -856,20 +1077,20 @@ function answer(btn){
     btn.classList.add("wrong");
     B.combo=0; B.lost++;
     sfx.bad();
-    setLog(`Miss! The answer is ${q.ans}.`,"bad");
+    setLog("Miss! "+tell,"bad");
     castSpell(sp,false,true);
     later(480,()=>{ anim($("monSpr"),"dodge"); damage("monster","MISS","miss"); drawCombo(); });
-    monsterAttack(1300,`${m.name} hits back! The answer is ${q.ans}.`);
+    monsterAttack(1300,`${m.name} hits back! ${tell}`);
     later(3250,()=>{ B.heroHp<=0 ? loseBattle() : nextQuestion(); });
   }
 }
 function winBattle(){
   const {wi,si,st} = B;
   $("monSpr").className="sprite faint"; $("heroSpr").className="sprite cheer"; pose("monSpr","faint"); pose("heroSpr","cheer"); banner("K.O.!");
-  const stars = B.lost===0 ? 3 : B.lost<=2 ? 2 : 1;
+  const got = B.lost===0 ? 3 : B.lost<=2 ? 2 : 1;
   const k=key(wi,si), firstClear = !cleared(wi,si);
-  save.stars[k] = Math.max(save.stars[k]||0, stars);
-  persist(); music(null); sfx.win(stars);
+  stars()[k] = Math.max(stars()[k]||0, got);
+  persist(); music(null); sfx.win(got);
   const lastStage = si===DATA.worlds[wi].stages.length-1, lastWorld = wi===DATA.worlds.length-1;
   const patch = lastStage ? `<p>You won the ${PATCHES[wi]} patch for the wish quilt!</p>` : "";
   let nextBtn = "";
@@ -879,8 +1100,8 @@ function winBattle(){
   later(1100,()=>openModal(`
     <div class="big sm">${pic(st.monster.emoji)}</div>
     <h2>You did it!</h2>
-    <div class="stars">${starsHtml(stars)}</div>
-    <div class="starline">${stars} / 3 stars</div>
+    <div class="stars">${starsHtml(got)}</div>
+    <div class="starline">${got} / 3 stars</div>
     <p>${st.monster.name}: “${st.monster.defeat}”</p>${patch}
     <div class="row">${nextBtn}<button class="btn alt" data-act="map">Map</button></div>`));
 }
@@ -913,26 +1134,23 @@ $("tIntro").textContent = DATA.heroine.intro;
 document.title = DATA.gameTitle;
 setSoundIcons();
 
-$("playBtn").onclick = ()=>{ sfx.tap(); renderMap(); };
+document.querySelectorAll("button[data-mode]").forEach(b=>b.onclick=()=>{ sfx.tap(); save.mode=b.dataset.mode; persist(); renderMap(); });
 $("soundBtn").onclick = toggleSound; $("soundBtn2").onclick = toggleSound;
-$("backBtn").onclick = ()=>{ sfx.tap(); B=null; renderMap(); };
+$("backBtn").onclick = ()=>{ sfx.tap(); hush(); B=null; renderMap(); };
 $("resetBtn").onclick = ()=>openModal(`
-  <h2>Start over?</h2><p>This clears all stars and patches.</p>
+  <h2>Start over?</h2><p>This clears all stars and patches in ${GAMES[save.mode]}.</p>
   <div class="row"><button class="btn alt" data-act="close">No</button><button class="btn" data-act="reset">Yes, start over</button></div>`);
 $("worlds").onclick = e=>{ const b=e.target.closest(".stage"); if(b && !b.disabled){ sfx.pop(); stageInfo(+b.dataset.w, +b.dataset.s); } };
 $("answers").onclick = e=>{ const b=e.target.closest(".ans"); if(b) answer(b); };
-$("hintBtn").onclick = ()=>{ if(!B||B.busy) return; sfx.pop(); const h=$("hint"); h.innerHTML=hintHtml(B.q); h.classList.toggle("on");
+$("hintBtn").onclick = ()=>{ if(!B||B.busy) return; sfx.pop();
+  if(B.q.hint){                                                    // word cards: a tip in the message bar, and one wrong card goes away
+    setLog("💡 "+B.q.hint,"tip");
+    if(!B.hinted){ const no=pick([...document.querySelectorAll(".ans")].filter(b=>b.dataset.v!==B.q.ans)); no.disabled=true; no.classList.add("out"); }
+  }else{ const h=$("hint"); h.innerHTML=hintHtml(B.q); h.classList.toggle("on"); }
   if(!B.hinted){ B.hinted=true; B.left+=HINT_EXTRA; B.total=Math.max(B.total,B.left); windup(false); drawClock(); }
 };
-$("readBtn").onclick = ()=>{
-  if(!B || !window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(B.q.say); u.lang="en-US"; u.rate=0.85;
-  const me=B, done=()=>{ me.talking=false; if(musOut) musOut.gain.value=0.5; };
-  me.talking=true; if(musOut) musOut.gain.value=0.12;
-  u.onend=u.onerror=done; setTimeout(done,6000);   // the clock waits while the question is read
-  speechSynthesis.speak(u);
-};
+$("readBtn").onclick = ()=>{ if(B) speak(B.q.say,true); };
+$("question").onclick = e=>{ if(B && !B.busy && e.target.closest(".hear")) speak(B.q.say,true); };
 $("modal").onclick = e=>{
   const b=e.target.closest("button[data-act]"); if(!b) return;
   const act=b.dataset.act; closeModal(); sfx.tap();
@@ -940,7 +1158,7 @@ $("modal").onclick = e=>{
   else if(act==="next") startBattle(B.wi, B.si+1);
   else if(act==="retry") startBattle(B.wi, B.si);
   else if(act==="ending") ending();
-  else if(act==="reset"){ save.stars={}; save.ended=false; persist(); renderMap(); }
+  else if(act==="reset"){ save[inWords()?save.mode:"stars"]={}; save.ended=false; persist(); renderMap(); }
   else if(act==="map"){ B=null; renderMap(); }
 };
 document.addEventListener("keydown", e=>{

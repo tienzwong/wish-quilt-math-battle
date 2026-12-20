@@ -1,6 +1,10 @@
 # Pip Bowbell and the Wish Quilt
 
-A turn-based math battle game for Grade 1 children. Tap the right answer to adding and taking away questions to cast a spell. 5 worlds, 20 stages, up to 3 stars each.
+A turn-based battle game for Grade 1 children. Tap the right answer to cast a spell. 5 worlds, 20 stages, up to 3 stars each, in three games with the same characters and stages:
+
+- **➕ Math**: adding and taking away
+- **🔤 English**: word cards, first letters, opposites, short sentences
+- **🐼 中文**: Chinese word cards (simplified characters with pinyin)
 
 **Play: https://tienzwong.github.io/wish-quilt-math-battle/**
 
@@ -8,7 +12,7 @@ A turn-based math battle game for Grade 1 children. Tap the right answer to addi
 - Made for iPad, and also works on phones and computers.
 - The whole game is one file, `index.html`.
 
-เกมฝึกบวกลบภาษาอังกฤษสำหรับเด็ก ป.1 เปิดลิงก์ด้านบนแล้วเล่นได้เลย ไม่ต้องสมัครหรือ sign in
+เกมฝึกบวกลบ คำศัพท์ภาษาอังกฤษ และคำศัพท์ภาษาจีน สำหรับเด็ก ป.1 เปิดลิงก์ด้านบนแล้วเล่นได้เลย ไม่ต้องสมัครหรือ sign in
 
 ## Art credits
 
@@ -25,6 +29,6 @@ A turn-based math battle game for Grade 1 children. Tap the right answer to addi
 - **Happy face**: JaidynReiman, ElizaWy, Stephen Challener (Redshrike). Licence: OGA-BY 3.0. Source: <https://github.com/ElizaWy/LPC/tree/main/Characters/Head>, <https://opengameart.org/content/ulpc-expanded-expressions>
 - **Sad face**: JaidynReiman, ElizaWy, Stephen Challener (Redshrike). Licence: OGA-BY 3.0. Source: <https://github.com/ElizaWy/LPC/tree/main/Characters/Head>, <https://opengameart.org/content/ulpc-expanded-expressions>
 
-**Monsters** (`art/monsters-spritesheet.png`): original pixel art made for this game with Claude. **Levels**: designed with Codex.
+**Monsters** (`art/monsters-spritesheet.png`): original pixel art made for this game with Claude. **Levels**: math levels designed with Codex, word cards made with Claude.
 
 The same credits are in the game, behind the Credits button on the title screen. Please keep them if you share a copy.
